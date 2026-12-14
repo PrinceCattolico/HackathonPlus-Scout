@@ -22,8 +22,8 @@ A **Python + SQLite FTS5** aggregator and deadline tracker for hackathons, open-
 ### 1. Clone the repository & set up a virtual environment
 
 ```bash
-git clone https://github.com/PrinceCattolico/hackathon-grant-scout.git
-cd hackathon-grant-scout
+git clone https://github.com/PrinceCattolico/HackathonPlus-Scout.git
+cd HackathonPlus-Scout
 
 python -m venv .venv
 # Windows (PowerShell):
