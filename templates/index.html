@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Hackathon, Grant &amp; Scholarship Scout</h1>
+    <p class="subtitle">Search funding &amp; competition opportunities with SQLite FTS5, track deadlines, and export `.ics` reminders.</p>
+  </div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('sync_route') }}">
+      <button type="submit" class="btn btn-primary">Sync Public Feeds</button>
+    </form>
+    {% if stats.open_count == 0 %}
+    <form method="post" action="{{ url_for('seed_route') }}">
+      <button type="submit" class="btn btn-secondary">Load Demo Opportunities</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+
+{% if notice %}
+<div class="notice">{{ notice }}</div>
+{% endif %}
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Open Opportunities</span>
+    <strong class="kpi-value">{{ stats.open_count }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Urgent (&le; 7 Days)</span>
+    <strong class="kpi-value">{{ stats.urgent_count }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Saved / In Progress</span>
+    <strong class="kpi-value">{{ stats.saved_count }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Active Prize &amp; Grant Pool</span>
+    <strong class="kpi-value">${{ "{:,.0f}".format(stats.total_pool) }}</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Full-Text Search (SQLite FTS5) &amp; Filters</h2>
+  <form method="get" action="{{ url_for('index') }}" class="filter-bar">
+    <input type="text" name="q" value="{{ filters.q }}" placeholder="Search keywords (e.g. python, sql, ai, students)..." style="min-width: 260px;" />
+    <select name="category">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}" {% if filters.category == cat %}selected{% endif %}>{{ cat|title }}</option>
+      {% endfor %}
+    </select>
+    <label class="check-label">
+      <input type="checkbox" name="remote" value="1" {% if filters.remote %}checked{% endif %} />
+      Remote / Online Only
+    </label>
+    <label class="check-label">
+      <input type="checkbox" name="saved" value="1" {% if filters.saved %}checked{% endif %} />
+      Saved Only
+    </label>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Reset</a>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Upcoming Opportunities ({{ opportunities|length }})</h2>
+  {% if opportunities %}
+  <div class="opp-list">
+    {% for o in opportunities %}
+    <article class="opp-item">
+      <div class="opp-main">
+        <div class="opp-head">
+          <span class="badge badge-cat">{{ o.category|upper }}</span>
+          <span class="badge badge-{{ o.urgency }}">
+            {% if o.days_remaining == 0 %}Due Today{% elif o.days_remaining > 0 %}{{ o.days_remaining }}d left{% else %}Expired{% endif %}
+          </span>
+          {% if o.prize_amount > 0 %}
+          <span class="badge badge-prize">${{ "{:,.0f}".format(o.prize_amount) }} {{ o.currency }}</span>
+          {% endif %}
+        </div>
+        <h3>
+          {% if o.url %}
+          <a href="{{ o.url }}" target="_blank" rel="noopener">{{ o.title }}</a>
+          {% else %}
+          {{ o.title }}
+          {% endif %}
+        </h3>
+        <p class="muted">{{ o.organization }} &bull; {{ o.location }} &bull; Deadline: <strong>{{ o.deadline_date }}</strong></p>
+        {% if o.description %}<p class="desc">{{ o.description }}</p>{% endif %}
+        <p class="muted"><small>Eligibility: {{ o.eligibility }}{% if o.tag_list %} &bull; Tags: {{ o.tag_list }}{% endif %}</small></p>
+      </div>
+      <div class="opp-actions">
+        <form method="post" action="{{ url_for('bookmark_route', opp_id=o.id) }}" class="status-form">
+          <select name="status">
+            {% for st in statuses %}
+            <option value="{{ st }}" {% if o.bookmark_status == st %}selected{% endif %}>{{ st.replace('_', ' ')|title }}</option>
+            {% endfor %}
+            {% if o.bookmark_status %}
+            <option value="remove">Remove Bookmark</option>
+            {% endif %}
+          </select>
+          <button type="submit" class="btn btn-secondary">{% if o.bookmark_status %}Update{% else %}Save{% endif %}</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">No matching opportunities found. Click "Load Demo Opportunities" or add one below.</p>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Funding Pool by Category (SQL)</h2>
+    {% if funding %}
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Open</th><th>Total Pool</th><th>Top Award</th></tr>
+      </thead>
+      <tbody>
+        {% for f in funding %}
+        <tr>
+          <td><strong>{{ f.category|title }}</strong></td>
+          <td>{{ f.open_opportunities }}</td>
+          <td>${{ "{:,.0f}".format(f.total_funding_pool) }}</td>
+          <td>${{ "{:,.0f}".format(f.top_award) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No open opportunities yet.</p>
+    {% endif %}
+
+    <h3 style="margin-top: 1.25rem;">Monthly Deadline Calendar</h3>
+    {% if calendar_summary %}
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Deadlines</th><th>Saved</th><th>Prize Pool</th></tr>
+      </thead>
+      <tbody>
+        {% for m in calendar_summary %}
+        <tr>
+          <td><strong>{{ m.deadline_month }}</strong></td>
+          <td>{{ m.total_deadlines }}</td>
+          <td>{{ m.saved_count }}</td>
+          <td>${{ "{:,.0f}".format(m.month_prize_pool) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Add an Opportunity</h2>
+    <form method="post" action="{{ url_for('add_route') }}" class="add-form">
+      <label>Title <input type="text" name="title" required placeholder="e.g., Spring AI Builders Hackathon" /></label>
+      <div class="form-row">
+        <label>Organization <input type="text" name="organization" placeholder="Host name" /></label>
+        <label>Category
+          <select name="category">
+            {% for cat in categories %}
+            <option value="{{ cat }}">{{ cat|title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Prize / Award (USD) <input type="number" step="100" min="0" name="prize_amount" value="0" /></label>
+        <label>Deadline <input type="date" name="deadline_date" required /></label>
+      </div>
+      <div class="form-row">
+        <label>Location <input type="text" name="location" value="Global / Online" /></label>
+        <label>Tags (comma-separated) <input type="text" name="tags" placeholder="python, sql, students" /></label>
+      </div>
+      <label>Eligibility <input type="text" name="eligibility" value="Open to all" /></label>
+      <label>Official URL <input type="url" name="url" placeholder="https://..." /></label>
+      <label>Description <textarea name="description" rows="3" placeholder="Brief summary..."></textarea></label>
+      <label class="check-label"><input type="checkbox" name="is_remote" value="1" checked /> Remote / Online eligible</label>
+      <button type="submit" class="btn btn-primary">Save Opportunity</button>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <h2>SQL Queries Powering This Dashboard (<code>sql/analytics.sql</code>)</h2>
+  {% for name, sql in sql_queries.items() %}
+  <details class="sql-box">
+    <summary>{{ name }}</summary>
+    <pre><code>{{ sql }}</code></pre>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

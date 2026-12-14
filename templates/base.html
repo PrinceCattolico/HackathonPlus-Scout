@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Hackathon, Grant &amp; Scholarship Scout{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">Opportunity Scout</a>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Radar</a>
+        <a href="{{ url_for('export_ics') }}">Export All (.ics)</a>
+        <a href="{{ url_for('export_ics', saved=1) }}">Saved (.ics)</a>
+        <a href="{{ url_for('export_csv') }}">Export CSV</a>
+        <a href="{{ url_for('api_opportunities') }}" target="_blank" rel="noopener">JSON API</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer container">
+    <p>Python + SQLite FTS5 Full-Text Search &bull; Zero API Keys Required</p>
+  </footer>
+</body>
+</html>

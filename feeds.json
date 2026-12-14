@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Devpost Public Hackathons RSS",
+    "feed_type": "rss",
+    "category": "hackathon",
+    "url": "https://devpost.com/hackathons.rss",
+    "enabled": true
+  },
+  {
+    "name": "Grants.gov Featured RSS",
+    "feed_type": "rss",
+    "category": "grant",
+    "url": "https://www.grants.gov/rss/GG_NewOppByAgency.xml",
+    "enabled": false
+  }
+]
