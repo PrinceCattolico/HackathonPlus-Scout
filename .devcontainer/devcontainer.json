@@ -1,0 +1,20 @@
+{
+  "name": "HackathonPlus-Scout (Python + SQLite FTS5)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt && python -m opp_scout seed",
+  "forwardPorts": [5003],
+  "portsAttributes": {
+    "5003": {
+      "label": "HackathonPlus-Scout Dashboard",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "alexcvzz.vscode-sqlite"
+      ]
+    }
+  }
+}

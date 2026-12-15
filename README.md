@@ -1,5 +1,11 @@
 # Hackathon, Grant & Scholarship Scout
 
+[![Tests](https://github.com/PrinceCattolico/HackathonPlus-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/HackathonPlus-Scout/actions/workflows/tests.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![SQLite FTS5](https://img.shields.io/badge/SQL-SQLite%20FTS5-003B57?logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/HackathonPlus-Scout)
+
 A **Python + SQLite FTS5** aggregator and deadline tracker for hackathons, open-source grants, scholarships, fellowships, and bounties—complete with automatic deduplication, SQL funding analytics, and one-click **`.ics` calendar export**.
 
 > **100% Keyless & Public-Safe:** Works completely offline or with public RSS/JSON feeds listed in `feeds.json`—zero API keys required!
