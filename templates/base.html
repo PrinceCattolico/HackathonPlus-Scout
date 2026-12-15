@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}Hackathon, Grant &amp; Scholarship Scout{% endblock %}</title>
+  <meta name="color-scheme" content="light" />
+  <title>{% block title %}HackathonPlus-Scout{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="{{ url_for('index') }}">Opportunity Scout</a>
+      <a class="brand" href="{{ url_for('index') }}">03 / HACKATHONPLUS-SCOUT</a>
       <nav class="nav-links">
         <a href="{{ url_for('index') }}">Radar</a>
         <a href="{{ url_for('export_ics') }}">Export All (.ics)</a>
@@ -23,7 +27,8 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="footer container">
-    <p>Python + SQLite FTS5 Full-Text Search &bull; Zero API Keys Required</p>
+    <span>HackathonPlus-Scout &middot; Python + SQLite FTS5</span>
+    <span>github.com/PrinceCattolico/HackathonPlus-Scout</span>
   </footer>
 </body>
 </html>

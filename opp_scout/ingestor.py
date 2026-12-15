@@ -1,4 +1,4 @@
-"""Keyless RSS/Atom/JSON feed ingestor with deterministic deduplication."""
+"""RSS/Atom/JSON feed ingestor with SHA-256 deduplication."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Safe environment configuration loader for Hackathon, Grant & Scholarship Scout."""
+"""Environment configuration loader for HackathonPlus-Scout."""
 
 from __future__ import annotations
 
