@@ -1,4 +1,4 @@
-"""Daily UK deadline snapshot exporter, digest formatter, and optional Discord notifier."""
+"""Daily UK Computer Science deadline snapshot exporter and Discord notifier."""
 
 from __future__ import annotations
 
@@ -23,11 +23,48 @@ def _format_award(amount: float | int | None, currency: str | None) -> str:
     return f" ({sym}{float(amount):,.0f})"
 
 
+def select_balanced_cs_items(items: list[dict], limit: int = 8) -> list[dict]:
+    """Ensure Discord digests mix CS hackathons, scholarships, and grants instead of one category."""
+    priority_groups = [
+        ("hackathon", 3),
+        ("scholarship", 2),
+        ("grant", 2),
+        ("fellowship", 1),
+        ("bounty", 1),
+    ]
+    chosen: list[dict] = []
+    seen_ids: set[int] = set()
+
+    for cat, cap in priority_groups:
+        taken = 0
+        for item in items:
+            if item.get("category") == cat and item["id"] not in seen_ids:
+                chosen.append(item)
+                seen_ids.add(item["id"])
+                taken += 1
+                if taken >= cap or len(chosen) >= limit:
+                    break
+        if len(chosen) >= limit:
+            break
+
+    if len(chosen) < limit:
+        for item in items:
+            if item["id"] not in seen_ids:
+                chosen.append(item)
+                seen_ids.add(item["id"])
+                if len(chosen) >= limit:
+                    break
+
+    chosen.sort(key=lambda o: (o.get("deadline_date", "9999-99-99"), o.get("category", "")))
+    return chosen
+
+
 def format_digest(items: list[dict], limit: int = 8) -> str:
-    if not items:
-        return "No upcoming UK hackathon, grant, or scholarship deadlines within the window."
-    lines = ["**HackathonPlus-Scout (UK) — Upcoming Deadlines**", ""]
-    for o in items[:limit]:
+    balanced = select_balanced_cs_items(items, limit=limit)
+    if not balanced:
+        return "No upcoming UK Computer Science hackathons, scholarships, or grants found."
+    lines = ["**HackathonPlus-Scout (UK Computer Science) — Upcoming Deadlines**", ""]
+    for o in balanced:
         award = _format_award(o.get("prize_amount"), o.get("currency"))
         location = (o.get("location") or "UK / Online").strip()
         url_part = f" — {o['url']}" if o.get("url") else ""
@@ -44,12 +81,12 @@ def write_daily_snapshots(items: list[dict], out_dir: Path | None = None) -> tup
     target_dir.mkdir(parents=True, exist_ok=True)
 
     ics_path = target_dir / "upcoming_deadlines.ics"
-    ics_path.write_text(build_ics(items, calendar_name="HackathonPlus-Scout UK Deadlines"), encoding="utf-8")
+    ics_path.write_text(build_ics(items, calendar_name="HackathonPlus-Scout UK CS Deadlines"), encoding="utf-8")
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     md_path = target_dir / "UPCOMING.md"
     md_lines = [
-        f"# Upcoming UK Hackathons, Grants & Scholarships ({today})",
+        f"# Upcoming UK CS Hackathons, Scholarships & Grants ({today})",
         "",
         "| Category | Title | Location | Award | Deadline | Days Left |",
         "| :--- | :--- | :--- | ---: | :--- | ---: |",
@@ -86,26 +123,24 @@ def run_daily_digest(
     write_snapshot: bool = True,
 ) -> int:
     load_env_file()
+    # Always ensure baseline UK CS hackathons, scholarships, and grants are present
+    seed_demo_data(db_path)
+
     feeds = [f for f in load_feed_configs(get_feeds_path()) if f.get("enabled", True)]
-    synced = 0
     for feed in feeds:
         try:
             for rec in fetch_feed_records(feed):
                 upsert_opportunity(
                     rec,
-                    source_name=feed.get("name", "UK Public Feed"),
+                    source_name=feed.get("name", "UK CS Feed"),
                     feed_type=feed.get("feed_type", "rss"),
                     feed_url=feed.get("url", ""),
                     db_path=db_path,
                 )
-                synced += 1
         except (urllib.error.URLError, ValueError, OSError):
             continue
 
-    if synced == 0:
-        seed_demo_data(db_path)
-
-    upcoming = search_opportunities(max_days=max_days, include_expired=False, limit=30, db_path=db_path)
+    upcoming = search_opportunities(max_days=max_days, include_expired=False, limit=40, db_path=db_path)
     if write_snapshot:
         ics_path, md_path = write_daily_snapshots(upcoming)
         print(f"Updated snapshots: {ics_path.name}, {md_path.name}")

@@ -77,8 +77,14 @@ class TestOppScout(unittest.TestCase):
             <description>Open to US citizens only in Ohio.</description>
             <pubDate>Mon, 20 Dec 2027 12:00:00 GMT</pubDate>
         </item>
+        <item>
+            <title>UK Engineering Biology &amp; Clinical Brain Research Grant</title>
+            <link>https://example.org/uk-bio-grant</link>
+            <description>UKRI life sciences grant for therapeutic brain disorder biology.</description>
+            <pubDate>Mon, 20 Dec 2027 12:00:00 GMT</pubDate>
+        </item>
         </channel></rss>"""
-        parsed = parse_rss_xml(sample_rss, default_category="hackathon", default_org="UKFeed", uk_only=True)
+        parsed = parse_rss_xml(sample_rss, default_category="grant", default_org="UKFeed", uk_only=True, cs_only=True)
         self.assertEqual(len(parsed), 1)
         self.assertEqual(parsed[0]["prize_amount"], 12000.0)
         self.assertEqual(parsed[0]["currency"], "GBP")

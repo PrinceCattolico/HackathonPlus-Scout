@@ -1,4 +1,4 @@
-"""UK-focused RSS/Atom/JSON feed ingestor with SHA-256 deduplication."""
+"""UK Computer Science RSS/Atom/JSON feed ingestor with SHA-256 deduplication."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ UK_LOCATIONS = [
 
 UK_KEYWORDS = (
     "united kingdom", "uk", "britain", "british", "england", "scotland", "wales",
-    "northern ireland", "ukri", "innovate uk", "london", "manchester", "birmingham",
+    "northern ireland", "ukri", "innovate uk", "epsrc", "london", "manchester", "birmingham",
     "edinburgh", "glasgow", "bristol", "leeds", "oxford", "cambridge", "northampton",
     "cardiff", "belfast", "midlands", "gbp", "£",
 )
@@ -31,6 +31,25 @@ UK_KEYWORDS = (
 NON_UK_EXCLUSIVE = (
     "us citizens only", "u.s. residents only", "united states only", "canada only",
     "india only", "australia only", "residents of the united states",
+)
+
+CS_TECH_KEYWORDS = (
+    "computer science", "computing", "software", "python", "sql", "database", "data science",
+    "data engineering", "artificial intelligence", "machine learning", "deep learning", "llm",
+    "cyber", "cybersecurity", "cloud", "developer", "coding", "programming", "hackathon",
+    "open source", "open-source", "algorithm", "quantum computing", "robotics", "fintech",
+    "digital", "web", "api", "devops", "distributed systems", "supercomputing", "hpc",
+    "dirac", "gridpp", "semiconductor", "autonomous", "nlp", "computer vision",
+)
+
+NON_CS_BLOCKLIST = (
+    "biology", "biological", "biotech", "bioscience", "life sciences", "life science",
+    "clinical", "brain", "disease", "therapeutic", "therapeutics", "cns", "medical",
+    "medicine", "healthcare", "health care", "nursing", "pharma", "pharmaceutical",
+    "oncology", "cancer", "dementia", "genomic", "genomics", "immunology", "vaccine",
+    "agriculture", "veterinary", "livestock", "forestry", "archaeology", "humanities",
+    "arts and humanities", "theatre", "museum", "soil", "marine biology", "mental health",
+    "astronomy", "planetary", "solar", "astrophysics", "geology", "paleontology",
 )
 
 
@@ -88,6 +107,16 @@ def is_uk_relevant(title: str, description: str, location: str = "", default_org
     return False
 
 
+def is_cs_relevant(title: str, description: str, category: str = "") -> bool:
+    """Return True only for Computer Science, software, data, AI, cyber, or computing listings."""
+    combined = f"{title} {description}".lower()
+    if any(re.search(rf"\b{re.escape(term)}\b", combined) for term in NON_CS_BLOCKLIST):
+        return False
+    if category.lower() == "hackathon":
+        return True
+    return any(re.search(rf"\b{re.escape(term)}\b", combined) for term in CS_TECH_KEYWORDS)
+
+
 def _parse_deadline_or_default(raw_date: str | None, fallback_days: int = 30) -> str:
     if raw_date:
         iso = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", raw_date)
@@ -111,8 +140,9 @@ def parse_rss_xml(
     default_org: str = "UK Community",
     default_location: str = "UK / Online",
     uk_only: bool = True,
+    cs_only: bool = True,
 ) -> list[dict[str, Any]]:
-    """Parse RSS 2.0 or Atom XML into normalized UK-filtered opportunity dicts."""
+    """Parse RSS 2.0 or Atom XML into normalized UK Computer Science opportunity dicts."""
     root = ET.fromstring(xml_text)
     records: list[dict[str, Any]] = []
 
@@ -127,6 +157,8 @@ def parse_rss_xml(
                 continue
             if uk_only and not is_uk_relevant(title, desc, default_location, default_org):
                 continue
+            if cs_only and not is_cs_relevant(title, desc, default_category):
+                continue
             prize, currency = _extract_prize_and_currency(f"{title} {desc}")
             location = detect_uk_location(f"{title} {desc}", default_location=default_location)
             records.append({
@@ -139,10 +171,10 @@ def parse_rss_xml(
                 "deadline_date": _parse_deadline_or_default(pub_date),
                 "is_remote": 1 if ("online" in location.lower() or "remote" in location.lower() or location == "United Kingdom") else 0,
                 "location": location,
-                "eligibility": "UK applicants / see listing",
+                "eligibility": "UK CS students & developers / see listing",
                 "url": link,
                 "description": desc[:600],
-                "tags": ["uk", default_category, "feed"],
+                "tags": ["uk", "cs", default_category, "feed"],
             })
         return records
 
@@ -160,6 +192,8 @@ def parse_rss_xml(
             continue
         if uk_only and not is_uk_relevant(title, summary, default_location, default_org):
             continue
+        if cs_only and not is_cs_relevant(title, summary, default_category):
+            continue
         prize, currency = _extract_prize_and_currency(f"{title} {summary}")
         location = detect_uk_location(f"{title} {summary}", default_location=default_location)
         records.append({
@@ -172,10 +206,10 @@ def parse_rss_xml(
             "deadline_date": _parse_deadline_or_default(updated),
             "is_remote": 1 if ("online" in location.lower() or "remote" in location.lower() or location == "United Kingdom") else 0,
             "location": location,
-            "eligibility": "UK applicants / see listing",
+            "eligibility": "UK CS students & developers / see listing",
             "url": link,
             "description": summary[:600],
-            "tags": ["uk", default_category, "feed"],
+            "tags": ["uk", "cs", default_category, "feed"],
         })
     return records
 
@@ -211,23 +245,26 @@ def fetch_feed_records(feed_cfg: dict[str, Any], timeout: int = 15) -> list[dict
             item_url = str(item.get("url", "")).strip()
             org = str(item.get("organization", name))
             desc = str(item.get("description", ""))
+            cat = str(item.get("category", category)).lower()
             loc = str(item.get("location", "")).strip() or detect_uk_location(f"{title} {desc}", default_location)
             if not is_uk_relevant(title, desc, loc, org):
+                continue
+            if not is_cs_relevant(title, desc, cat):
                 continue
             results.append({
                 "fingerprint": compute_fingerprint(title, item_url, org),
                 "title": title,
                 "organization": org,
-                "category": str(item.get("category", category)).lower(),
+                "category": cat,
                 "prize_amount": float(item.get("prize_amount", 0) or 0),
                 "currency": str(item.get("currency", "GBP")),
                 "deadline_date": _parse_deadline_or_default(item.get("deadline_date")),
                 "is_remote": 1 if item.get("is_remote", True) else 0,
                 "location": loc,
-                "eligibility": str(item.get("eligibility", "Open to UK applicants")),
+                "eligibility": str(item.get("eligibility", "Open to UK CS applicants")),
                 "url": item_url,
                 "description": desc[:600],
-                "tags": list(item.get("tags", ["uk", category])),
+                "tags": list(item.get("tags", ["uk", "cs", cat])),
             })
         return results
 
@@ -237,4 +274,5 @@ def fetch_feed_records(feed_cfg: dict[str, Any], timeout: int = 15) -> list[dict
         default_org=name,
         default_location=default_location,
         uk_only=True,
+        cs_only=True,
     )
