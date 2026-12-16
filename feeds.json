@@ -1,16 +1,18 @@
 [
   {
-    "name": "Devpost Public Hackathons RSS",
+    "name": "UKRI Funding Opportunities RSS",
     "feed_type": "rss",
-    "category": "hackathon",
-    "url": "https://devpost.com/hackathons.rss",
+    "category": "grant",
+    "url": "https://www.ukri.org/opportunity/feed/",
+    "default_location": "United Kingdom",
     "enabled": true
   },
   {
-    "name": "Grants.gov Featured RSS",
+    "name": "Devpost Hackathons RSS (UK / Online filtered)",
     "feed_type": "rss",
-    "category": "grant",
-    "url": "https://www.grants.gov/rss/GG_NewOppByAgency.xml",
-    "enabled": false
+    "category": "hackathon",
+    "url": "https://devpost.com/hackathons.rss",
+    "default_location": "UK / Online",
+    "enabled": true
   }
 ]

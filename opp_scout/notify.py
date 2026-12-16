@@ -1,4 +1,4 @@
-"""Daily deadline snapshot exporter, digest formatter, and optional Discord notifier."""
+"""Daily UK deadline snapshot exporter, digest formatter, and optional Discord notifier."""
 
 from __future__ import annotations
 
@@ -16,16 +16,24 @@ from .db import search_opportunities, seed_demo_data, upsert_opportunity
 from .ingestor import fetch_feed_records, load_feed_configs
 
 
+def _format_award(amount: float | int | None, currency: str | None) -> str:
+    if not amount:
+        return ""
+    sym = "£" if (currency or "GBP").upper() == "GBP" else "$"
+    return f" ({sym}{float(amount):,.0f})"
+
+
 def format_digest(items: list[dict], limit: int = 8) -> str:
     if not items:
-        return "No upcoming hackathon, grant, or scholarship deadlines within the window."
-    lines = ["**HackathonPlus-Scout — Upcoming Deadlines**", ""]
+        return "No upcoming UK hackathon, grant, or scholarship deadlines within the window."
+    lines = ["**HackathonPlus-Scout (UK) — Upcoming Deadlines**", ""]
     for o in items[:limit]:
-        prize = f" (${o['prize_amount']:,.0f})" if o.get("prize_amount") else ""
+        award = _format_award(o.get("prize_amount"), o.get("currency"))
+        location = (o.get("location") or "UK / Online").strip()
         url_part = f" — {o['url']}" if o.get("url") else ""
         lines.append(
-            f"- [{o['category'].upper()}] **{o['title']}**{prize} — due {o['deadline_date']} "
-            f"({o['days_remaining']}d left){url_part}"
+            f"- [{o['category'].upper()}] **{o['title']}**{award} | "
+            f"Location: {location} | Due: {o['deadline_date']} ({o['days_remaining']}d left){url_part}"
         )
     return "\n".join(lines)
 
@@ -36,21 +44,23 @@ def write_daily_snapshots(items: list[dict], out_dir: Path | None = None) -> tup
     target_dir.mkdir(parents=True, exist_ok=True)
 
     ics_path = target_dir / "upcoming_deadlines.ics"
-    ics_path.write_text(build_ics(items), encoding="utf-8")
+    ics_path.write_text(build_ics(items, calendar_name="HackathonPlus-Scout UK Deadlines"), encoding="utf-8")
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     md_path = target_dir / "UPCOMING.md"
     md_lines = [
-        f"# Upcoming Hackathons, Grants & Scholarships ({today})",
+        f"# Upcoming UK Hackathons, Grants & Scholarships ({today})",
         "",
-        "| Category | Title | Organization | Award | Deadline | Days Left |",
+        "| Category | Title | Location | Award | Deadline | Days Left |",
         "| :--- | :--- | :--- | ---: | :--- | ---: |",
     ]
     for o in items[:30]:
-        award = f"${o['prize_amount']:,.0f}" if o.get("prize_amount") else "-"
+        sym = "£" if (o.get("currency") or "GBP").upper() == "GBP" else "$"
+        award = f"{sym}{float(o['prize_amount']):,.0f}" if o.get("prize_amount") else "-"
+        location = (o.get("location") or "UK / Online").strip()
         title_cell = f"[{o['title']}]({o['url']})" if o.get("url") else o["title"]
         md_lines.append(
-            f"| {o['category']} | {title_cell} | {o['organization']} | {award} | "
+            f"| {o['category']} | {title_cell} | {location} | {award} | "
             f"{o['deadline_date']} | {o['days_remaining']}d |"
         )
     md_lines.append("")
@@ -63,7 +73,7 @@ def send_discord_webhook(webhook_url: str, message: str) -> None:
     req = urllib.request.Request(
         webhook_url,
         data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "HackathonPlusScout/1.0"},
+        headers={"Content-Type": "application/json", "User-Agent": "HackathonPlusScoutUK/1.0"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -83,7 +93,7 @@ def run_daily_digest(
             for rec in fetch_feed_records(feed):
                 upsert_opportunity(
                     rec,
-                    source_name=feed.get("name", "Public Feed"),
+                    source_name=feed.get("name", "UK Public Feed"),
                     feed_type=feed.get("feed_type", "rss"),
                     feed_url=feed.get("url", ""),
                     db_path=db_path,

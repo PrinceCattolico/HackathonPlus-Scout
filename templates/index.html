@@ -2,8 +2,8 @@
 {% block content %}
 <section class="hero">
   <div>
-    <h1>Hackathon, Grant &amp; Scholarship Scout</h1>
-    <p class="subtitle">Search funding &amp; competition opportunities with SQLite FTS5, track deadlines, and export .ics calendar reminders.</p>
+    <h1>UK Hackathon, Grant &amp; Scholarship Scout</h1>
+    <p class="subtitle">Track UK hackathons, UKRI grants, and student bursaries with SQLite FTS5 search and .ics calendar reminders.</p>
   </div>
   <div class="actions">
     <form method="post" action="{{ url_for('sync_route') }}">
@@ -36,7 +36,7 @@
   </div>
   <div class="kpi-card">
     <span class="kpi-label">Active Prize &amp; Grant Pool</span>
-    <strong class="kpi-value">${{ "{:,.0f}".format(stats.total_pool) }}</strong>
+    <strong class="kpi-value">&pound;{{ "{:,.0f}".format(stats.total_pool) }}</strong>
   </div>
 </section>
 
@@ -76,7 +76,7 @@
             {% if o.days_remaining == 0 %}Due Today{% elif o.days_remaining > 0 %}{{ o.days_remaining }}d left{% else %}Expired{% endif %}
           </span>
           {% if o.prize_amount > 0 %}
-          <span class="badge badge-prize">${{ "{:,.0f}".format(o.prize_amount) }} {{ o.currency }}</span>
+          <span class="badge badge-prize">{% if o.currency == 'GBP' %}&pound;{% else %}${% endif %}{{ "{:,.0f}".format(o.prize_amount) }} {{ o.currency }}</span>
           {% endif %}
         </div>
         <h3>
@@ -124,8 +124,8 @@
         <tr>
           <td><strong>{{ f.category|title }}</strong></td>
           <td>{{ f.open_opportunities }}</td>
-          <td>${{ "{:,.0f}".format(f.total_funding_pool) }}</td>
-          <td>${{ "{:,.0f}".format(f.top_award) }}</td>
+          <td>&pound;{{ "{:,.0f}".format(f.total_funding_pool) }}</td>
+          <td>&pound;{{ "{:,.0f}".format(f.top_award) }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -146,7 +146,7 @@
           <td><strong>{{ m.deadline_month }}</strong></td>
           <td>{{ m.total_deadlines }}</td>
           <td>{{ m.saved_count }}</td>
-          <td>${{ "{:,.0f}".format(m.month_prize_pool) }}</td>
+          <td>&pound;{{ "{:,.0f}".format(m.month_prize_pool) }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -169,14 +169,14 @@
         </label>
       </div>
       <div class="form-row">
-        <label>Prize / Award (USD) <input type="number" step="100" min="0" name="prize_amount" value="0" /></label>
+        <label>Prize / Award (GBP) <input type="number" step="100" min="0" name="prize_amount" value="0" /></label>
         <label>Deadline <input type="date" name="deadline_date" required /></label>
       </div>
       <div class="form-row">
-        <label>Location <input type="text" name="location" value="Global / Online" /></label>
-        <label>Tags (comma-separated) <input type="text" name="tags" placeholder="python, sql, students" /></label>
+        <label>Location <input type="text" name="location" value="UK / Online" /></label>
+        <label>Tags (comma-separated) <input type="text" name="tags" placeholder="uk, python, sql, students" /></label>
       </div>
-      <label>Eligibility <input type="text" name="eligibility" value="Open to all" /></label>
+      <label>Eligibility <input type="text" name="eligibility" value="Open to UK applicants" /></label>
       <label>Official URL <input type="url" name="url" placeholder="https://..." /></label>
       <label>Description <textarea name="description" rows="3" placeholder="Brief summary..."></textarea></label>
       <label class="check-label"><input type="checkbox" name="is_remote" value="1" checked /> Remote / Online eligible</label>

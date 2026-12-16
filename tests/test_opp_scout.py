@@ -1,4 +1,4 @@
-"""Unit tests for Hackathon, Grant & Scholarship Scout."""
+"""Unit tests for HackathonPlus-Scout (UK)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,8 @@ from opp_scout.db import (
     set_bookmark,
     upsert_opportunity,
 )
-from opp_scout.ingestor import parse_rss_xml
+from opp_scout.ingestor import detect_uk_location, parse_rss_xml
+from opp_scout.notify import format_digest
 
 
 class TestOppScout(unittest.TestCase):
@@ -29,10 +30,11 @@ class TestOppScout(unittest.TestCase):
 
     def test_seed_and_fts5_search(self) -> None:
         count = seed_demo_data(self.db_path)
-        self.assertGreaterEqual(count, 5)
+        self.assertGreaterEqual(count, 6)
 
         results = search_opportunities(query="python sql", db_path=self.db_path)
         self.assertGreater(len(results), 0)
+        self.assertEqual(results[0]["currency"], "GBP")
 
         grants = search_opportunities(category="grant", db_path=self.db_path)
         self.assertEqual(len(grants), 1)
@@ -41,13 +43,15 @@ class TestOppScout(unittest.TestCase):
     def test_deduplication_via_fingerprint(self) -> None:
         deadline = (date.today() + timedelta(days=20)).isoformat()
         rec = {
-            "title": "Public SQL Builders Grant",
-            "organization": "OpenDB Org",
+            "title": "UK SQL Builders Grant",
+            "organization": "OpenDB UK",
             "category": "grant",
             "prize_amount": 5000,
+            "currency": "GBP",
+            "location": "London, UK",
             "deadline_date": deadline,
-            "url": "https://example.org/sqldb-grant",
-            "tags": ["sql", "python"],
+            "url": "https://example.org/uk-sqldb-grant",
+            "tags": ["uk", "sql", "python"],
         }
         id1 = upsert_opportunity(rec, db_path=self.db_path)
         rec["prize_amount"] = 7500
@@ -58,19 +62,28 @@ class TestOppScout(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["prize_amount"], 7500.0)
 
-    def test_rss_parser_and_ics_export(self) -> None:
+    def test_uk_rss_filtering_location_and_discord_digest(self) -> None:
         sample_rss = """<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel><title>Sample</title>
         <item>
-            <title>Open Source AI Sprint ($12,000 in prizes)</title>
-            <link>https://example.org/ai-sprint</link>
-            <description>Build local Python tools for $12,000.</description>
+            <title>Manchester Open Source AI Sprint (£12,000 in prizes)</title>
+            <link>https://example.org/mcr-ai-sprint</link>
+            <description>Build local Python tools in Manchester, UK for £12,000.</description>
+            <pubDate>Mon, 20 Dec 2027 12:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title>US Citizens Only Local Fair</title>
+            <link>https://example.org/us-only</link>
+            <description>Open to US citizens only in Ohio.</description>
             <pubDate>Mon, 20 Dec 2027 12:00:00 GMT</pubDate>
         </item>
         </channel></rss>"""
-        parsed = parse_rss_xml(sample_rss, default_category="hackathon", default_org="SampleFeed")
+        parsed = parse_rss_xml(sample_rss, default_category="hackathon", default_org="UKFeed", uk_only=True)
         self.assertEqual(len(parsed), 1)
         self.assertEqual(parsed[0]["prize_amount"], 12000.0)
+        self.assertEqual(parsed[0]["currency"], "GBP")
+        self.assertEqual(parsed[0]["location"], "Manchester, UK")
+        self.assertEqual(detect_uk_location("Hackathon in Northampton"), "Northampton, UK")
 
         opp_id = upsert_opportunity(parsed[0], db_path=self.db_path)
         set_bookmark(opp_id, status="in_progress", db_path=self.db_path)
@@ -78,10 +91,13 @@ class TestOppScout(unittest.TestCase):
         pipeline = run_named_query("saved_pipeline", self.db_path)
         self.assertEqual(len(pipeline), 1)
 
+        digest = format_digest(search_opportunities(db_path=self.db_path))
+        self.assertIn("Location: Manchester, UK", digest)
+        self.assertIn("£12,000", digest)
+
         ics_text = build_ics(pipeline)
         self.assertIn("BEGIN:VCALENDAR", ics_text)
-        self.assertIn("BEGIN:VEVENT", ics_text)
-        self.assertIn("Open Source AI Sprint", ics_text)
+        self.assertIn("Manchester Open Source AI Sprint", ics_text)
 
     def test_cli_export_ics_and_csv(self) -> None:
         seed_demo_data(self.db_path)
@@ -90,7 +106,7 @@ class TestOppScout(unittest.TestCase):
         self.assertEqual(cli_main(["--db", str(self.db_path), "export-ics", "--out", str(out_ics)]), 0)
         self.assertEqual(cli_main(["--db", str(self.db_path), "export-csv", "--out", str(out_csv)]), 0)
         self.assertIn("BEGIN:VEVENT", out_ics.read_text(encoding="utf-8"))
-        self.assertIn("Global Open Data", out_csv.read_text(encoding="utf-8"))
+        self.assertIn("London Open Data", out_csv.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

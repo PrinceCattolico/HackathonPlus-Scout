@@ -1,4 +1,4 @@
-"""RSS/Atom/JSON feed ingestor with SHA-256 deduplication."""
+"""UK-focused RSS/Atom/JSON feed ingestor with SHA-256 deduplication."""
 
 from __future__ import annotations
 
@@ -12,7 +12,26 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "HackathonGrantScout/1.0 (+https://github.com/public-python-sql-tools)"
+USER_AGENT = "HackathonPlusScoutUK/1.0 (+https://github.com/PrinceCattolico/HackathonPlus-Scout)"
+
+UK_LOCATIONS = [
+    "London, UK", "Manchester, UK", "Birmingham, UK", "Edinburgh, UK", "Glasgow, UK",
+    "Bristol, UK", "Leeds, UK", "Liverpool, UK", "Oxford, UK", "Cambridge, UK",
+    "Northampton, UK", "Nottingham, UK", "Sheffield, UK", "Newcastle, UK", "Cardiff, UK",
+    "Belfast, UK", "Coventry, UK", "Leicester, UK", "Milton Keynes, UK", "Southampton, UK",
+]
+
+UK_KEYWORDS = (
+    "united kingdom", "uk", "britain", "british", "england", "scotland", "wales",
+    "northern ireland", "ukri", "innovate uk", "london", "manchester", "birmingham",
+    "edinburgh", "glasgow", "bristol", "leeds", "oxford", "cambridge", "northampton",
+    "cardiff", "belfast", "midlands", "gbp", "£",
+)
+
+NON_UK_EXCLUSIVE = (
+    "us citizens only", "u.s. residents only", "united states only", "canada only",
+    "india only", "australia only", "residents of the united states",
+)
 
 
 def compute_fingerprint(title: str, url: str, organization: str = "") -> str:
@@ -26,25 +45,56 @@ def _strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def _extract_prize_usd(text: str) -> float:
-    match = re.search(r"\$\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{3,})(?:\.[0-9]{1,2})?", text or "")
-    if not match:
-        return 0.0
-    try:
-        return float(match.group(1).replace(",", ""))
-    except ValueError:
-        return 0.0
+def _extract_prize_and_currency(text: str) -> tuple[float, str]:
+    raw = text or ""
+    gbp_match = re.search(r"£\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{3,})(?:\.[0-9]{1,2})?", raw)
+    if gbp_match:
+        try:
+            return float(gbp_match.group(1).replace(",", "")), "GBP"
+        except ValueError:
+            pass
+    usd_match = re.search(r"\$\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{3,})(?:\.[0-9]{1,2})?", raw)
+    if usd_match:
+        try:
+            return float(usd_match.group(1).replace(",", "")), "USD"
+        except ValueError:
+            pass
+    return 0.0, "GBP"
+
+
+def detect_uk_location(text: str, default_location: str = "UK / Online") -> str:
+    """Detect a specific UK city from title/description or fall back cleanly."""
+    lowered = (text or "").lower()
+    for city_label in UK_LOCATIONS:
+        city_name = city_label.split(",")[0].lower()
+        if re.search(rf"\b{re.escape(city_name)}\b", lowered):
+            return city_label
+    if "online" in lowered or "virtual" in lowered or "remote" in lowered:
+        return "UK / Online"
+    if any(re.search(rf"\b{re.escape(k)}\b", lowered) for k in ("united kingdom", "uk", "ukri", "innovate uk", "britain", "england", "scotland", "wales")):
+        return "United Kingdom"
+    return default_location
+
+
+def is_uk_relevant(title: str, description: str, location: str = "", default_org: str = "") -> bool:
+    """Return True if an opportunity is UK-based or online and open to UK participants."""
+    combined = f"{title} {description} {location} {default_org}".lower()
+    if any(phrase in combined for phrase in NON_UK_EXCLUSIVE):
+        return False
+    if any(k in combined for k in UK_KEYWORDS):
+        return True
+    if any(word in combined for word in ("online", "virtual", "remote")):
+        return True
+    return False
 
 
 def _parse_deadline_or_default(raw_date: str | None, fallback_days: int = 30) -> str:
     if raw_date:
-        # Try ISO YYYY-MM-DD directly
         iso = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", raw_date)
         if iso:
             return iso.group(1)
         try:
             dt = email.utils.parsedate_to_datetime(raw_date)
-            # RSS pubDate is usually publish time; give +21d default submission window if it's in the past
             candidate = dt.date()
             if candidate >= date.today():
                 return candidate.isoformat()
@@ -54,12 +104,18 @@ def _parse_deadline_or_default(raw_date: str | None, fallback_days: int = 30) ->
     return (date.today() + timedelta(days=fallback_days)).isoformat()
 
 
-def parse_rss_xml(xml_text: str, *, default_category: str = "hackathon", default_org: str = "Community") -> list[dict[str, Any]]:
-    """Parse standard RSS 2.0 or Atom XML into normalized opportunity dicts."""
+def parse_rss_xml(
+    xml_text: str,
+    *,
+    default_category: str = "hackathon",
+    default_org: str = "UK Community",
+    default_location: str = "UK / Online",
+    uk_only: bool = True,
+) -> list[dict[str, Any]]:
+    """Parse RSS 2.0 or Atom XML into normalized UK-filtered opportunity dicts."""
     root = ET.fromstring(xml_text)
     records: list[dict[str, Any]] = []
 
-    # RSS 2.0 <item> elements
     items = root.findall(".//item")
     if items:
         for item in items:
@@ -69,24 +125,27 @@ def parse_rss_xml(xml_text: str, *, default_category: str = "hackathon", default
             pub_date = item.findtext("pubDate")
             if not title:
                 continue
+            if uk_only and not is_uk_relevant(title, desc, default_location, default_org):
+                continue
+            prize, currency = _extract_prize_and_currency(f"{title} {desc}")
+            location = detect_uk_location(f"{title} {desc}", default_location=default_location)
             records.append({
                 "fingerprint": compute_fingerprint(title, link, default_org),
                 "title": title,
                 "organization": default_org,
                 "category": default_category,
-                "prize_amount": _extract_prize_usd(f"{title} {desc}"),
-                "currency": "USD",
+                "prize_amount": prize,
+                "currency": currency,
                 "deadline_date": _parse_deadline_or_default(pub_date),
-                "is_remote": 1,
-                "location": "Global / Online",
-                "eligibility": "See official listing",
+                "is_remote": 1 if ("online" in location.lower() or "remote" in location.lower() or location == "United Kingdom") else 0,
+                "location": location,
+                "eligibility": "UK applicants / see listing",
                 "url": link,
                 "description": desc[:600],
-                "tags": [default_category, "feed"],
+                "tags": ["uk", default_category, "feed"],
             })
         return records
 
-    # Atom <entry> elements
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     entries = root.findall(".//atom:entry", ns) or root.findall(".//entry")
     for entry in entries:
@@ -99,20 +158,24 @@ def parse_rss_xml(xml_text: str, *, default_category: str = "hackathon", default
         updated = entry.findtext("atom:updated", default="", namespaces=ns) or entry.findtext("updated")
         if not title:
             continue
+        if uk_only and not is_uk_relevant(title, summary, default_location, default_org):
+            continue
+        prize, currency = _extract_prize_and_currency(f"{title} {summary}")
+        location = detect_uk_location(f"{title} {summary}", default_location=default_location)
         records.append({
             "fingerprint": compute_fingerprint(title, link, default_org),
             "title": title,
             "organization": default_org,
             "category": default_category,
-            "prize_amount": _extract_prize_usd(f"{title} {summary}"),
-            "currency": "USD",
+            "prize_amount": prize,
+            "currency": currency,
             "deadline_date": _parse_deadline_or_default(updated),
-            "is_remote": 1,
-            "location": "Global / Online",
-            "eligibility": "See official listing",
+            "is_remote": 1 if ("online" in location.lower() or "remote" in location.lower() or location == "United Kingdom") else 0,
+            "location": location,
+            "eligibility": "UK applicants / see listing",
             "url": link,
             "description": summary[:600],
-            "tags": [default_category, "feed"],
+            "tags": ["uk", default_category, "feed"],
         })
     return records
 
@@ -134,7 +197,8 @@ def fetch_feed_records(feed_cfg: dict[str, Any], timeout: int = 15) -> list[dict
 
     feed_type = str(feed_cfg.get("feed_type", "rss")).lower()
     category = str(feed_cfg.get("category", "hackathon")).lower()
-    name = str(feed_cfg.get("name", "Public Feed"))
+    name = str(feed_cfg.get("name", "UK Public Feed"))
+    default_location = str(feed_cfg.get("default_location", "UK / Online"))
 
     if feed_type == "json":
         payload = json.loads(body)
@@ -146,21 +210,31 @@ def fetch_feed_records(feed_cfg: dict[str, Any], timeout: int = 15) -> list[dict
                 continue
             item_url = str(item.get("url", "")).strip()
             org = str(item.get("organization", name))
+            desc = str(item.get("description", ""))
+            loc = str(item.get("location", "")).strip() or detect_uk_location(f"{title} {desc}", default_location)
+            if not is_uk_relevant(title, desc, loc, org):
+                continue
             results.append({
                 "fingerprint": compute_fingerprint(title, item_url, org),
                 "title": title,
                 "organization": org,
                 "category": str(item.get("category", category)).lower(),
                 "prize_amount": float(item.get("prize_amount", 0) or 0),
-                "currency": str(item.get("currency", "USD")),
+                "currency": str(item.get("currency", "GBP")),
                 "deadline_date": _parse_deadline_or_default(item.get("deadline_date")),
                 "is_remote": 1 if item.get("is_remote", True) else 0,
-                "location": str(item.get("location", "Global / Online")),
-                "eligibility": str(item.get("eligibility", "Open to all")),
+                "location": loc,
+                "eligibility": str(item.get("eligibility", "Open to UK applicants")),
                 "url": item_url,
-                "description": str(item.get("description", ""))[:600],
-                "tags": list(item.get("tags", [category])),
+                "description": desc[:600],
+                "tags": list(item.get("tags", ["uk", category])),
             })
         return results
 
-    return parse_rss_xml(body, default_category=category, default_org=name)
+    return parse_rss_xml(
+        body,
+        default_category=category,
+        default_org=name,
+        default_location=default_location,
+        uk_only=True,
+    )

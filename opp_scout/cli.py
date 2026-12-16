@@ -90,15 +90,16 @@ def cmd_search(args: argparse.Namespace) -> int:
         limit=args.limit,
         db_path=args.db,
     )
-    print("\n=== Matching Opportunities (SQLite FTS5 Search) ===")
+    print("\n=== Matching UK Opportunities (SQLite FTS5 Search) ===")
     _print_table(
-        ["ID", "Category", "Title", "Prize/Award", "Deadline", "Days Left", "Saved"],
+        ["ID", "Category", "Title", "Location", "Award", "Deadline", "Days Left", "Saved"],
         [
             [
                 r["id"],
                 r["category"],
-                r["title"][:36],
-                f"${r['prize_amount']:,.0f}" if r["prize_amount"] else "-",
+                r["title"][:32],
+                r["location"][:22],
+                (f"£{r['prize_amount']:,.0f}" if r["currency"] == "GBP" else f"${r['prize_amount']:,.0f}") if r["prize_amount"] else "-",
                 r["deadline_date"],
                 f"{r['days_remaining']}d ({r['urgency']})",
                 r["bookmark_status"] or "-",
@@ -139,16 +140,16 @@ def cmd_bookmark(args: argparse.Namespace) -> int:
 
 def cmd_funding(args: argparse.Namespace) -> int:
     rows = run_named_query("funding_by_category", args.db)
-    print("\n=== Active Funding & Prize Pool by Category (SQL Analytics) ===")
+    print("\n=== Active UK Funding & Prize Pool by Category (SQL Analytics) ===")
     _print_table(
         ["Category", "Open Count", "Total Pool", "Avg Award", "Top Award"],
         [
             [
                 r["category"],
                 r["open_opportunities"],
-                f"${r['total_funding_pool']:,.0f}",
-                f"${r['avg_award']:,.0f}",
-                f"${r['top_award']:,.0f}",
+                f"£{r['total_funding_pool']:,.0f}",
+                f"£{r['avg_award']:,.0f}",
+                f"£{r['top_award']:,.0f}",
             ]
             for r in rows
         ],
@@ -233,8 +234,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_add.add_argument("--category", choices=VALID_CATEGORIES, default="hackathon")
     p_add.add_argument("--prize", type=float, default=0.0)
     p_add.add_argument("--deadline", required=True, help="ISO deadline date YYYY-MM-DD.")
-    p_add.add_argument("--location", default="Global / Online")
-    p_add.add_argument("--eligibility", default="Open to all")
+    p_add.add_argument("--location", default="UK / Online")
+    p_add.add_argument("--eligibility", default="Open to UK applicants")
     p_add.add_argument("--url", default="")
     p_add.add_argument("--description", default="")
     p_add.add_argument("--tags", default="")
