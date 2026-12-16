@@ -1,0 +1,90 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HackathonGrantScout//PythonSQL//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Opportunity Scout Deadlines
+BEGIN:VEVENT
+UID:opp-1-20261222@opportunity-scout.local
+DTSTAMP:20261216T133950Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:[HACKATHON DEADLINE] Global Open Data & AI Hackathon
+DESCRIPTION:Organization: Open Civic Labs\nAward/Prize: USD 25\,000.00\nEligibility: Students\, indie developers\, and data practitioners worldwide\nURL: https://example.org/open-data-ai-hackathon\n\nBuild public-good tools using Python\, SQL\, and open datasets to improve civic transparency and accessibility.
+LOCATION:Global / Online
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [HACKATHON DEADLINE] Global Open Data & AI Hackathon
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-5-20261228@opportunity-scout.local
+DTSTAMP:20261216T133950Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:[BOUNTY DEADLINE] Open Banking CLI & SQLite Extension Bounty
+DESCRIPTION:Organization: LedgerOpen Collective\nAward/Prize: USD 3\,500.00\nEligibility: Open to individual contributors and small teams\nURL: https://example.org/open-banking-bounty\n\nImplement an open-source CSV-to-SQLite importer and recurring transaction detector in Python.
+LOCATION:Global / Online
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [BOUNTY DEADLINE] Open Banking CLI & SQLite Extension Bounty
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-2-20270103@opportunity-scout.local
+DTSTAMP:20261216T133950Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:[GRANT DEADLINE] Open-Source Developer Microgrant
+DESCRIPTION:Organization: Commons Tech Foundation\nAward/Prize: USD 10\,000.00\nEligibility: Independent open-source maintainers with public MIT/Apache repositories\nURL: https://example.org/oss-microgrant\n\nFunding for developer utilities\, SQL/data libraries\, and privacy-first local software.
+LOCATION:Global / Online
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Open-Source Developer Microgrant
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-3-20270113@opportunity-scout.local
+DTSTAMP:20261216T133950Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:[SCHOLARSHIP DEADLINE] Future Systems & Data Builders Scholarship
+DESCRIPTION:Organization: Meridian STEM Alliance\nAward/Prize: USD 5\,000.00\nEligibility: Undergraduate\, graduate\, and bootcamp students pursuing CS or Data Engineering\nURL: https://example.org/stem-builders-scholarship\n\nAwarded to students demonstrating practical public portfolio projects in Python\, databases\, or software engineering.
+LOCATION:United States & Canada
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [SCHOLARSHIP DEADLINE] Future Systems & Data Builders Scholarship
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-6-20270119@opportunity-scout.local
+DTSTAMP:20261216T133950Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:[HACKATHON DEADLINE] Weekend Indie Web & Automation Hackathon
+DESCRIPTION:Organization: Builder Guild\nAward/Prize: USD 8\,000.00\nEligibility: Open to solo hackers and teams up to 4\nURL: https://example.org/weekend-builder-hack\n\n48-hour sprint to ship useful automation tools\, web dashboards\, and CLI utilities.
+LOCATION:Global / Online
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [HACKATHON DEADLINE] Weekend Indie Web & Automation Hackathon
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-4-20270130@opportunity-scout.local
+DTSTAMP:20261216T133950Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:[FELLOWSHIP DEADLINE] Civic Data & Climate Analytics Fellowship
+DESCRIPTION:Organization: EarthMetrics Institute\nAward/Prize: USD 15\,000.00\nEligibility: Early-career analysts and engineers with strong SQL and Python skills\nURL: https://example.org/climate-analytics-fellowship\n\n12-week paid remote fellowship analyzing environmental telemetry and publishing open-source dashboards.
+LOCATION:Remote (North America / Europe)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [FELLOWSHIP DEADLINE] Civic Data & Climate Analytics Fellowship
+END:VALARM
+END:VEVENT
+END:VCALENDAR

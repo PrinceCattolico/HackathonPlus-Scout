@@ -1,9 +1,12 @@
-name: Daily Deadline Alerts
+name: Daily Deadline Alerts & Snapshot
 
 on:
   schedule:
     - cron: "0 14 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   digest:
@@ -17,7 +20,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run daily opportunity deadline digest
+      - name: Sync feeds, export .ics snapshot, and send digest
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python -m opp_scout.notify
+
+      - name: Commit updated deadline snapshot
+        run: |
+          git config user.name "Prince Cattolico"
+          git config user.email "devoxwork@gmail.com"
+          git add data/upcoming_deadlines.ics data/UPCOMING.md
+          if ! git diff --staged --quiet; then
+            git commit -m "Update upcoming deadlines snapshot ($(date -u +%Y-%m-%d)) [skip ci]"
+            git push
+          fi

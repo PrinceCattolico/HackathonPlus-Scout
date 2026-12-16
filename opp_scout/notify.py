@@ -1,4 +1,4 @@
-"""Daily deadline digest formatter and optional Discord webhook notifier."""
+"""Daily deadline snapshot exporter, digest formatter, and optional Discord notifier."""
 
 from __future__ import annotations
 
@@ -7,9 +7,11 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
-from .config import get_feeds_path, load_env_file
+from .calendar_export import build_ics
+from .config import PROJECT_ROOT, get_feeds_path, load_env_file
 from .db import search_opportunities, seed_demo_data, upsert_opportunity
 from .ingestor import fetch_feed_records, load_feed_configs
 
@@ -28,6 +30,34 @@ def format_digest(items: list[dict], limit: int = 8) -> str:
     return "\n".join(lines)
 
 
+def write_daily_snapshots(items: list[dict], out_dir: Path | None = None) -> tuple[Path, Path]:
+    """Export live .ics calendar feed and Markdown table to data/."""
+    target_dir = out_dir or (PROJECT_ROOT / "data")
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    ics_path = target_dir / "upcoming_deadlines.ics"
+    ics_path.write_text(build_ics(items), encoding="utf-8")
+
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    md_path = target_dir / "UPCOMING.md"
+    md_lines = [
+        f"# Upcoming Hackathons, Grants & Scholarships ({today})",
+        "",
+        "| Category | Title | Organization | Award | Deadline | Days Left |",
+        "| :--- | :--- | :--- | ---: | :--- | ---: |",
+    ]
+    for o in items[:30]:
+        award = f"${o['prize_amount']:,.0f}" if o.get("prize_amount") else "-"
+        title_cell = f"[{o['title']}]({o['url']})" if o.get("url") else o["title"]
+        md_lines.append(
+            f"| {o['category']} | {title_cell} | {o['organization']} | {award} | "
+            f"{o['deadline_date']} | {o['days_remaining']}d |"
+        )
+    md_lines.append("")
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+    return ics_path, md_path
+
+
 def send_discord_webhook(webhook_url: str, message: str) -> None:
     payload = json.dumps({"content": message[:1950]}).encode("utf-8")
     req = urllib.request.Request(
@@ -40,7 +70,11 @@ def send_discord_webhook(webhook_url: str, message: str) -> None:
         resp.read()
 
 
-def run_daily_digest(db_path: str | Path | None = None, max_days: int = 21) -> int:
+def run_daily_digest(
+    db_path: str | Path | None = None,
+    max_days: int = 45,
+    write_snapshot: bool = True,
+) -> int:
     load_env_file()
     feeds = [f for f in load_feed_configs(get_feeds_path()) if f.get("enabled", True)]
     synced = 0
@@ -61,7 +95,11 @@ def run_daily_digest(db_path: str | Path | None = None, max_days: int = 21) -> i
     if synced == 0:
         seed_demo_data(db_path)
 
-    upcoming = search_opportunities(max_days=max_days, include_expired=False, limit=15, db_path=db_path)
+    upcoming = search_opportunities(max_days=max_days, include_expired=False, limit=30, db_path=db_path)
+    if write_snapshot:
+        ics_path, md_path = write_daily_snapshots(upcoming)
+        print(f"Updated snapshots: {ics_path.name}, {md_path.name}")
+
     digest = format_digest(upcoming)
     print(digest)
 
