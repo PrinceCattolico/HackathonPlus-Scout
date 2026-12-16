@@ -1,286 +1,286 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//HackathonGrantScout//PythonSQL//EN
-CALSCALE:GREGORIAN
-X-WR-CALNAME:HackathonPlus-Scout UK Deadlines
-BEGIN:VEVENT
-UID:opp-1-20261216@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:[GRANT DEADLINE] UK Korea collaboration: Engineering biology for precision therapeutic delivery to the brain
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/uk-korea-collaboration-engineering-biology-for-precision-therapeutic-delivery-to-the-brain/\n\nApply for funding to work with researchers in Korea in the field of engineering biology for precision therapeutic delivery to the brain. You must be based at a UK research organisation eligible for MRC funding. You must submit a parallel joint application to National Research Foundation of Korea. MRC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] UK Korea collaboration: Engineering biology for precision therapeutic delivery to the brain
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-2-20261216@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:[GRANT DEADLINE] Pre-announcement: UK–Japan Collaboration: Engineering Biology for precision CNS therapeutics
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/pre-announcement-uk-japan-collaboration-engineering-biology-for-precision-cns-therapeutics/\n\nApply for funding to work with researchers in Japan in the field of engineering biology precision central nervous system therapeutic access. You must be based at a UK research organisation eligible for MRC funding. You must submit a parallel joint application to AMED. MRC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Pre-announcement: UK–Japan Collaboration: Engineering Biology for precision CNS therapeutics
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-3-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] UKRI: Sustainable efficiencies in urban environments
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-sustainable-efficiencies-in-urban-environments/\n\nApply for funding to deliver collaborative research projects in urban climate adaptation and resilience with partners from China to promote sustainable efficiencies in urban environments across the UK and China. You must be based at a UK research organisation eligible for UKRI funding. NERC UKRI-wide
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI: Sustainable efficiencies in urban environments
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-4-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] DiRAC and GridPP8 funding review
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/dirac-and-gridpp8-funding-review/\n\nApply for funding to support the DiRAC and GridPP8 computing services. You must be based at a UK research organisation eligible for STFC funding. STFC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] DiRAC and GridPP8 funding review
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-5-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] 2638: Engineering Biology Value Chain Growth Fund: Pilot
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/2638-engineering-biology-value-chain-growth-fund-pilot/\n\nInnovate UK
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] 2638: Engineering Biology Value Chain Growth Fund: Pilot
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-6-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] IS8 Life Sciences: UK First in Disease Accelerator Networks (UKFAN)
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/is8-life-sciences-uk-first-in-disease-accelerator-networks-ukfan/\n\nApply for funding to establish a UK First-in-Disease Accelerator Network (UKFAN). UKFAN will bring together academic\, clinical and industry expertise to overcome translational bottlenecks\, de-risk innovation and accelerate the development of new health technologies. UKRI-wide
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] IS8 Life Sciences: UK First in Disease Accelerator Networks (UKFAN)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-7-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Engineering Biology Infrastructure Scale-Up Fund: phase one design
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/engineering-biology-infrastructure-scale-up-fund-phase-one-design/\n\nUK registered businesses\, academics or research and technology organisations can apply for a share of up to £6 million for phase one of the Engineering Biology Infrastructure Programme Scale-up Fund. This funding is part of UK Research and Innovation’s Engineering Biology Priority Programme. Innovate UK
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Engineering Biology Infrastructure Scale-Up Fund: phase one design
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-8-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Pre-announcement: improving multimodal stratification of brain disorders
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/improving-multimodal-stratification-of-brain-disorders/\n\nApply for funding to improve multimodal stratification of brain disorders for better diagnosis\, prognosis and disease progression monitoring. You must be based at a UK research organisation eligible for MRC funding. MRC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Pre-announcement: improving multimodal stratification of brain disorders
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-9-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Doctoral focal award: UKRI venture doctorates: full stage
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/doctoral-focal-award-ukri-venture-doctorates-full-stage/\n\nApply for funding to deliver entrepreneurship-focused doctoral training. Applications can be led by organisations with standard or non-standard eligibility. This is an invite-only funding opportunity. EPSRC BBSRC AHRC ESRC MRC NERC STFC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Doctoral focal award: UKRI venture doctorates: full stage
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-10-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Full ADOPT Grant: Round 11
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/full-adopt-grant-round-11/\n\nFarming\, growing or forestry businesses based in England can apply for a share of up to £5 million for on-farm trial and demonstration projects\, to improve adoption of new ideas or solutions in the agricultural sector. Innovate UK
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Full ADOPT Grant: Round 11
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-11-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Engineering Biology Programme: foundational technology hubs
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/engineering-biology-programme-foundational-technology-hubs/\n\nApply for funding to establish a flagship interdisciplinary engineering biology research and innovation programme aimed at developing transformative foundational tools\, technologies and platforms that tackle design-build-test-learn bottlenecks to accelerate innovation. You must be based at an organisation eligible for UKRI funding. UKRI-wide
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Engineering Biology Programme: foundational technology hubs
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-12-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] UKRI Research on Research Security Hub
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-research-on-research-security-hub/\n\nApply for funding for a UK Research on Research Security Hub that convenes researchers from social sciences\, STEM and security studies with research administrators and technicians to tackle key research security challenges. You must be based at a UK research organisation eligible for UKRI funding. UKRI-wide
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI Research on Research Security Hub
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-13-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: improving justice pathways for victim survivors of VAWG
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-rd-missions-accelerator-programme-improving-justice-pathways-for-victim-survivors-of-vawg/\n\nApply to develop a Research &amp\; Innovation Consortium that will use a whole-system approach to improve victim-survivor engagement with the criminal justice system\, reducing barriers from first disclosure through to court outcomes and tackle attrition across the justice pathway for victims of VAWG. AHRC BBSRC ESRC EPSRC MRC NERC STFC UKRI-wide
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: improving justice pathways for victim survivors of VAWG
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-14-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Engineering Biology Programme: mission hubs
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/engineering-biology-programme-mission-hubs/\n\nApply for funding to pursue a flagship applied research and innovation programme aimed at harnessing engineering biology to address major industrial and societal challenges through a mission focus. You must be based at an organisation eligible for UKRI funding. UKRI-wide
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Engineering Biology Programme: mission hubs
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-15-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Increasing energy efficiency of AI systems strand one
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/increasing-energy-efficiency-of-ai-systems-strand-one/\n\nThis competition is open to start ups\, spin-outs\, universities and UK registered small and medium-sized enterprises. Research organisations and research technology organisations applying for this competition must provide a clear plan on how they will commercialise or spin-out products. Innovate UK
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Increasing energy efficiency of AI systems strand one
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-16-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: Local Opportunity Lab for NEET Young People
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-rd-missions-accelerator-programme-local-opportunity-lab-for-neet-young-people/\n\nApply for funding to establish a Local Opportunity Lab to design\, test and evaluate approaches to improve outcomes for young people Not in Education\, Employment or Training (NEET). Applicants must be at UKRI-eligible UK research organisations or mayoral strategic\, local or combined\, or regional authorities. UKRI-wide ESRC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: Local Opportunity Lab for NEET Young People
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-17-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Pre-announcement: UKRI Translation: Proof of Concept 2027
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-translation-proof-of-concept-2027/\n\nApply for funding for early-to-mid-stage research commercialisation activities leading to the development of new products\, processes or services. Applications are welcomed from all research disciplines including cross and multi-disciplinary approaches. You must be based at a UK research organisation eligible for UKRI funding. UKRI-wide AHRC BBSRC EPSRC ESRC MRC NERC STFC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Pre-announcement: UKRI Translation: Proof of Concept 2027
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-18-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] AI hardware: Increasing Energy Efficiency strand 2
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ai-hardware-increasing-energy-efficiency-strand-2/\n\nThis competition will be open to start ups\, spin-outs\, universities and UK registered SMEs. A clear plan must be provided by RO’s and RTO’s applying for this competition on how they will commercialise or spin-out products. Innovate UK
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] AI hardware: Increasing Energy Efficiency strand 2
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-19-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Astronomy solar and planetary small awards 2027
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/astronomy-solar-and-planetary-small-awards-2027/\n\nApply for funding to support theory\, including modelling\, simulation and related software development\, observation\, experiment and new technology research\, relevant to all aspects of solar system science. You must be based at a UK research organisation eligible for UK Research and Innovation (UKRI) funding. STFC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Astronomy solar and planetary small awards 2027
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:opp-20-20270106@opportunity-scout.local
-DTSTAMP:20261216T135516Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:[GRANT DEADLINE] Astronomy observation and theory small awards 2027
-DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/astronomy-observation-and-theory-small-awards-2027/\n\nApply for funding to support theory\, including modelling\, simulation and related software development\, observation\, experiment and new technology research\, relevant to all aspects of astronomy and astrophysics beyond the solar system. You must be based at a UK research organisation eligible for UK Research and Innovation (UKRI) Funding. STFC
-LOCATION:United Kingdom
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P3D
-DESCRIPTION:3 days left: [GRANT DEADLINE] Astronomy observation and theory small awards 2027
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HackathonGrantScout//PythonSQL//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:HackathonPlus-Scout UK Deadlines
+BEGIN:VEVENT
+UID:opp-1-20261216@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:[GRANT DEADLINE] UK Korea collaboration: Engineering biology for precision therapeutic delivery to the brain
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/uk-korea-collaboration-engineering-biology-for-precision-therapeutic-delivery-to-the-brain/\n\nApply for funding to work with researchers in Korea in the field of engineering biology for precision therapeutic delivery to the brain. You must be based at a UK research organisation eligible for MRC funding. You must submit a parallel joint application to National Research Foundation of Korea. MRC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] UK Korea collaboration: Engineering biology for precision therapeutic delivery to the brain
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-2-20261216@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:[GRANT DEADLINE] Pre-announcement: UK–Japan Collaboration: Engineering Biology for precision CNS therapeutics
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/pre-announcement-uk-japan-collaboration-engineering-biology-for-precision-cns-therapeutics/\n\nApply for funding to work with researchers in Japan in the field of engineering biology precision central nervous system therapeutic access. You must be based at a UK research organisation eligible for MRC funding. You must submit a parallel joint application to AMED. MRC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Pre-announcement: UK–Japan Collaboration: Engineering Biology for precision CNS therapeutics
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-3-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] UKRI: Sustainable efficiencies in urban environments
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-sustainable-efficiencies-in-urban-environments/\n\nApply for funding to deliver collaborative research projects in urban climate adaptation and resilience with partners from China to promote sustainable efficiencies in urban environments across the UK and China. You must be based at a UK research organisation eligible for UKRI funding. NERC UKRI-wide
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI: Sustainable efficiencies in urban environments
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-4-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] DiRAC and GridPP8 funding review
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/dirac-and-gridpp8-funding-review/\n\nApply for funding to support the DiRAC and GridPP8 computing services. You must be based at a UK research organisation eligible for STFC funding. STFC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] DiRAC and GridPP8 funding review
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-5-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] 2638: Engineering Biology Value Chain Growth Fund: Pilot
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/2638-engineering-biology-value-chain-growth-fund-pilot/\n\nInnovate UK
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] 2638: Engineering Biology Value Chain Growth Fund: Pilot
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-6-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] IS8 Life Sciences: UK First in Disease Accelerator Networks (UKFAN)
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/is8-life-sciences-uk-first-in-disease-accelerator-networks-ukfan/\n\nApply for funding to establish a UK First-in-Disease Accelerator Network (UKFAN). UKFAN will bring together academic\, clinical and industry expertise to overcome translational bottlenecks\, de-risk innovation and accelerate the development of new health technologies. UKRI-wide
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] IS8 Life Sciences: UK First in Disease Accelerator Networks (UKFAN)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-7-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Engineering Biology Infrastructure Scale-Up Fund: phase one design
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/engineering-biology-infrastructure-scale-up-fund-phase-one-design/\n\nUK registered businesses\, academics or research and technology organisations can apply for a share of up to £6 million for phase one of the Engineering Biology Infrastructure Programme Scale-up Fund. This funding is part of UK Research and Innovation’s Engineering Biology Priority Programme. Innovate UK
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Engineering Biology Infrastructure Scale-Up Fund: phase one design
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-8-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Pre-announcement: improving multimodal stratification of brain disorders
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/improving-multimodal-stratification-of-brain-disorders/\n\nApply for funding to improve multimodal stratification of brain disorders for better diagnosis\, prognosis and disease progression monitoring. You must be based at a UK research organisation eligible for MRC funding. MRC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Pre-announcement: improving multimodal stratification of brain disorders
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-9-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Doctoral focal award: UKRI venture doctorates: full stage
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/doctoral-focal-award-ukri-venture-doctorates-full-stage/\n\nApply for funding to deliver entrepreneurship-focused doctoral training. Applications can be led by organisations with standard or non-standard eligibility. This is an invite-only funding opportunity. EPSRC BBSRC AHRC ESRC MRC NERC STFC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Doctoral focal award: UKRI venture doctorates: full stage
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-10-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Full ADOPT Grant: Round 11
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/full-adopt-grant-round-11/\n\nFarming\, growing or forestry businesses based in England can apply for a share of up to £5 million for on-farm trial and demonstration projects\, to improve adoption of new ideas or solutions in the agricultural sector. Innovate UK
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Full ADOPT Grant: Round 11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-11-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Engineering Biology Programme: foundational technology hubs
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/engineering-biology-programme-foundational-technology-hubs/\n\nApply for funding to establish a flagship interdisciplinary engineering biology research and innovation programme aimed at developing transformative foundational tools\, technologies and platforms that tackle design-build-test-learn bottlenecks to accelerate innovation. You must be based at an organisation eligible for UKRI funding. UKRI-wide
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Engineering Biology Programme: foundational technology hubs
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-12-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] UKRI Research on Research Security Hub
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-research-on-research-security-hub/\n\nApply for funding for a UK Research on Research Security Hub that convenes researchers from social sciences\, STEM and security studies with research administrators and technicians to tackle key research security challenges. You must be based at a UK research organisation eligible for UKRI funding. UKRI-wide
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI Research on Research Security Hub
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-13-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: improving justice pathways for victim survivors of VAWG
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-rd-missions-accelerator-programme-improving-justice-pathways-for-victim-survivors-of-vawg/\n\nApply to develop a Research &amp\; Innovation Consortium that will use a whole-system approach to improve victim-survivor engagement with the criminal justice system\, reducing barriers from first disclosure through to court outcomes and tackle attrition across the justice pathway for victims of VAWG. AHRC BBSRC ESRC EPSRC MRC NERC STFC UKRI-wide
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: improving justice pathways for victim survivors of VAWG
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-14-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Engineering Biology Programme: mission hubs
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/engineering-biology-programme-mission-hubs/\n\nApply for funding to pursue a flagship applied research and innovation programme aimed at harnessing engineering biology to address major industrial and societal challenges through a mission focus. You must be based at an organisation eligible for UKRI funding. UKRI-wide
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Engineering Biology Programme: mission hubs
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-15-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Increasing energy efficiency of AI systems strand one
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/increasing-energy-efficiency-of-ai-systems-strand-one/\n\nThis competition is open to start ups\, spin-outs\, universities and UK registered small and medium-sized enterprises. Research organisations and research technology organisations applying for this competition must provide a clear plan on how they will commercialise or spin-out products. Innovate UK
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Increasing energy efficiency of AI systems strand one
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-16-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: Local Opportunity Lab for NEET Young People
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-rd-missions-accelerator-programme-local-opportunity-lab-for-neet-young-people/\n\nApply for funding to establish a Local Opportunity Lab to design\, test and evaluate approaches to improve outcomes for young people Not in Education\, Employment or Training (NEET). Applicants must be at UKRI-eligible UK research organisations or mayoral strategic\, local or combined\, or regional authorities. UKRI-wide ESRC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] UKRI R&D Missions Accelerator Programme: Local Opportunity Lab for NEET Young People
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-17-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Pre-announcement: UKRI Translation: Proof of Concept 2027
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ukri-translation-proof-of-concept-2027/\n\nApply for funding for early-to-mid-stage research commercialisation activities leading to the development of new products\, processes or services. Applications are welcomed from all research disciplines including cross and multi-disciplinary approaches. You must be based at a UK research organisation eligible for UKRI funding. UKRI-wide AHRC BBSRC EPSRC ESRC MRC NERC STFC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Pre-announcement: UKRI Translation: Proof of Concept 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-18-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] AI hardware: Increasing Energy Efficiency strand 2
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/ai-hardware-increasing-energy-efficiency-strand-2/\n\nThis competition will be open to start ups\, spin-outs\, universities and UK registered SMEs. A clear plan must be provided by RO’s and RTO’s applying for this competition on how they will commercialise or spin-out products. Innovate UK
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] AI hardware: Increasing Energy Efficiency strand 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-19-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Astronomy solar and planetary small awards 2027
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/astronomy-solar-and-planetary-small-awards-2027/\n\nApply for funding to support theory\, including modelling\, simulation and related software development\, observation\, experiment and new technology research\, relevant to all aspects of solar system science. You must be based at a UK research organisation eligible for UK Research and Innovation (UKRI) funding. STFC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Astronomy solar and planetary small awards 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opp-20-20270106@opportunity-scout.local
+DTSTAMP:20261216T135614Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[GRANT DEADLINE] Astronomy observation and theory small awards 2027
+DESCRIPTION:Organization: UKRI Funding Opportunities RSS\nAward/Prize: GBP 0.00\nEligibility: UK applicants / see listing\nURL: https://www.ukri.org/opportunity/astronomy-observation-and-theory-small-awards-2027/\n\nApply for funding to support theory\, including modelling\, simulation and related software development\, observation\, experiment and new technology research\, relevant to all aspects of astronomy and astrophysics beyond the solar system. You must be based at a UK research organisation eligible for UK Research and Innovation (UKRI) Funding. STFC
+LOCATION:United Kingdom
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 days left: [GRANT DEADLINE] Astronomy observation and theory small awards 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR
