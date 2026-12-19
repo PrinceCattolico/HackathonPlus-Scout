@@ -1,4 +1,4 @@
-"""Unit tests for HackathonPlus-Scout (UK)."""
+"""Unit tests for hackathonplus (UK)."""
 
 from __future__ import annotations
 

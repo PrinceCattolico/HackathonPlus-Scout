@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "HackathonPlusScoutUK/1.0 (+https://github.com/PrinceCattolico/HackathonPlus-Scout)"
+USER_AGENT = "HackathonPlusUK/1.0 (+https://github.com/PrinceCattolico/hackathonplus)"
 
 UK_LOCATIONS = [
     "London, UK", "Manchester, UK", "Birmingham, UK", "Edinburgh, UK", "Glasgow, UK",

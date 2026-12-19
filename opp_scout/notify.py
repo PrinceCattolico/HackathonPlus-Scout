@@ -63,7 +63,7 @@ def format_digest(items: list[dict], limit: int = 8) -> str:
     balanced = select_balanced_cs_items(items, limit=limit)
     if not balanced:
         return "No upcoming UK Computer Science hackathons, scholarships, or grants found."
-    lines = ["**HackathonPlus-Scout (UK Computer Science) — Upcoming Deadlines**", ""]
+    lines = ["**hackathonplus (UK Computer Science) — Upcoming Deadlines**", ""]
     for o in balanced:
         award = _format_award(o.get("prize_amount"), o.get("currency"))
         location = (o.get("location") or "UK / Online").strip()
@@ -81,7 +81,7 @@ def write_daily_snapshots(items: list[dict], out_dir: Path | None = None) -> tup
     target_dir.mkdir(parents=True, exist_ok=True)
 
     ics_path = target_dir / "upcoming_deadlines.ics"
-    ics_path.write_text(build_ics(items, calendar_name="HackathonPlus-Scout UK CS Deadlines"), encoding="utf-8")
+    ics_path.write_text(build_ics(items, calendar_name="hackathonplus UK CS Deadlines"), encoding="utf-8")
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     md_path = target_dir / "UPCOMING.md"

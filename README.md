@@ -1,14 +1,14 @@
-# HackathonPlus-Scout
+# hackathonplus
 
-[![Tests](https://github.com/PrinceCattolico/HackathonPlus-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/HackathonPlus-Scout/actions/workflows/tests.yml)
+[![Tests](https://github.com/PrinceCattolico/hackathonplus/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/hackathonplus/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![SQLite FTS5](https://img.shields.io/badge/SQL-SQLite%20FTS5-003B57?logo=sqlite&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-111111)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/HackathonPlus-Scout)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/hackathonplus)
 
 A Python and SQLite FTS5 tracker for **UK** hackathons, grants (UKRI / Innovate UK), student bursaries, fellowships, and bounties—with SHA-256 feed deduplication, UK location detection, urgency views, Discord alerts with location tags, and RFC-5545 `.ics` calendar export.
 
-![HackathonPlus-Scout Dashboard](docs/dashboard.png)
+![hackathonplus Dashboard](docs/dashboard.png)
 
 ## What It Does
 
@@ -21,8 +21,8 @@ A Python and SQLite FTS5 tracker for **UK** hackathons, grants (UKRI / Innovate 
 ## Quick Start
 
 ```bash
-git clone https://github.com/PrinceCattolico/HackathonPlus-Scout.git
-cd HackathonPlus-Scout
+git clone https://github.com/PrinceCattolico/hackathonplus.git
+cd hackathonplus
 
 python -m venv .venv
 # Windows (PowerShell):
